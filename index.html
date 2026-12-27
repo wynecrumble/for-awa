@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffe4ef">
+  <title>Happy Birthday, Awa! 🎀</title>
+  <style>
+    :root{--pink:#ff8fbd;--deep:#e95d98;--pale:#fff0f6;--cream:#fffafc;--ink:#70465a;--lilac:#eadfff;--yellow:#fff0b8}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family: "Trebuchet MS",system-ui,sans-serif;overflow-x:hidden}
+    button{font:inherit;cursor:pointer}
+    .topbar{position:fixed;z-index:20;top:12px;left:50%;transform:translateX(-50%);width:min(94%,760px);display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#ffffffd9;backdrop-filter:blur(12px);border:1px solid #ffd4e5;border-radius:999px;box-shadow:0 8px 28px #d979a51c}
+    .brand{font-weight:900;color:var(--deep);letter-spacing:.3px}.music-btn{border:0;background:var(--pale);color:var(--deep);padding:9px 14px;border-radius:999px;font-weight:800}
+    .hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:105px 20px 55px;position:relative;isolation:isolate;background:radial-gradient(circle at 15% 20%,#fff 0 5%,transparent 20%),linear-gradient(145deg,#fff0f6,#ffe0ed 55%,#f4eaff)}
+    .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:#ffffff70;z-index:-1}.hero:before{width:240px;height:240px;top:12%;left:-100px}.hero:after{width:300px;height:300px;right:-130px;bottom:4%}
+    .hero-inner{max-width:720px}
+    .eyebrow{display:inline-block;padding:8px 15px;background:white;border:1px solid #ffd0e2;border-radius:999px;color:var(--deep);font-size:.85rem;font-weight:800}
+    h1{font-size:clamp(3rem,10vw,6.7rem);line-height:.95;margin:22px 0 14px;color:var(--deep);letter-spacing:-3px;text-shadow:3px 4px 0 white}
+    .hero p{font-size:clamp(1rem,2.5vw,1.2rem);line-height:1.7;max-width:540px;margin:0 auto 25px}
+    .cake{font-size:clamp(4rem,13vw,7rem);display:block;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 8px 0 #fff)}
+    .primary,.secondary{border:0;border-radius:999px;padding:14px 23px;font-weight:900;box-shadow:0 7px 0 #d95d96;transition:.15s}
+    .primary{background:var(--pink);color:white}.primary:active,.secondary:active{transform:translateY(5px);box-shadow:0 2px 0 #d95d96}
+    .secondary{background:white;color:var(--deep);box-shadow:0 6px 0 #f1c6d9;border:1px solid #ffd3e3}
+    .float{position:absolute;font-size:clamp(1.3rem,4vw,2.2rem);animation:drift 5s ease-in-out infinite;opacity:.8}.f1{top:24%;left:10%}.f2{top:34%;right:10%;animation-delay:1s}.f3{bottom:17%;left:17%;animation-delay:2s}.f4{bottom:22%;right:15%;animation-delay:.5s}
+    section{padding:82px 20px;scroll-margin-top:70px}.wrap{width:min(100%,960px);margin:auto}.section-tag{color:var(--deep);font-weight:900;text-transform:uppercase;letter-spacing:2px;font-size:.75rem;text-align:center}.section-title{text-align:center;font-size:clamp(2rem,6vw,3.2rem);color:var(--deep);margin:10px 0 12px}.section-intro{text-align:center;max-width:600px;margin:0 auto 32px;line-height:1.7}
+    .memory{background:#fff}.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .polaroid{background:white;padding:11px 11px 18px;border-radius:9px;box-shadow:0 9px 28px #b65d841c;transform:rotate(var(--tilt));transition:.2s}
+    .polaroid:hover{transform:rotate(0) translateY(-5px)}.photo{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:5px;background:linear-gradient(135deg,#ffe2ef,#eee4ff);display:grid;place-items:center;color:#bd7c9a;text-align:center;font-size:2.6rem}
+    .photo img{width:100%;height:100%;object-fit:cover;border-radius:5px}.caption{text-align:center;font-weight:800;margin:12px 0 0;font-size:.92rem}
+    .note-area{background:linear-gradient(135deg,#fff0f6,#f6efff)}
+    .letter{max-width:700px;margin:auto;background:#fff;padding:clamp(22px,5vw,42px);border-radius:24px;border:2px dashed #ffc1d9;box-shadow:0 14px 35px #c77a9a20;position:relative}
+    .letter:before{content:"💗";position:absolute;top:-20px;left:calc(50% - 18px);font-size:2rem;background:#fff0f6;padding:0 8px}
+    .letter p{line-height:1.9;margin:0 0 14px}.sign{font-weight:900;color:var(--deep);text-align:right;margin-top:22px}
+    .gift-section{background:#fff;text-align:center}.gift-box{font-size:6rem;display:inline-block;cursor:pointer;transition:.2s;filter:drop-shadow(0 8px 0 #ffe2ed)}.gift-box:hover{transform:scale(1.08) rotate(-5deg)}.surprise{display:none;max-width:600px;margin:20px auto 0;padding:22px;border-radius:20px;background:var(--pale);line-height:1.8;border:1px solid #ffd0e2}.surprise.show{display:block;animation:pop .45s ease}
+    footer{text-align:center;padding:35px 18px 50px;background:#ffe8f1;color:#a65b7d;font-weight:700}
+    .sparkle{position:fixed;pointer-events:none;z-index:50;animation:fall 1.5s ease-out forwards}
+    @keyframes bob{50%{transform:translateY(-12px) rotate(3deg)}}@keyframes drift{50%{transform:translateY(-15px) rotate(12deg)}}@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}@keyframes fall{to{transform:translate(var(--dx),100px) rotate(180deg);opacity:0}}
+    @media(max-width:650px){.photo-grid{grid-template-columns:repeat(2,1fr);gap:12px}.photo-grid .polaroid:last-child{grid-column:1/-1;width:68%;justify-self:center}.topbar{top:8px}.hero{padding-top:100px}section{padding:68px 17px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="brand">🎀 AWA'S DAY</div>
+    <button class="music-btn" id="musicToggle" type="button">♫ Putar musik</button>
+  </nav>
+
+  <main>
+    <header class="hero" id="home">
+      <span class="float f1">🌷</span><span class="float f2">💗</span><span class="float f3">✨</span><span class="float f4">🎀</span>
+      <div class="hero-inner">
+        <span class="eyebrow">A tiny page made just for you</span>
+        <span class="cake" aria-hidden="true">🎂</span>
+        <h1>Happy<br>Birthday, Awa!</h1>
+        <p>Hari ini waktunya kamu jadi pemeran utama. Semoga halaman kecil ini bisa bikin harimu sedikit lebih manis! 💕</p>
+        <button class="primary" onclick="document.querySelector('#memories').scrollIntoView({behavior:'smooth'})">Lihat kejutanmu ↓</button>
+      </div>
+    </header>
+
+    <section class="memory" id="memories">
+      <div class="wrap">
+        <div class="section-tag">little moments, big smiles</div>
+        <h2 class="section-title">A Little Memory Lane 📸</h2>
+        <p class="section-intro">Beberapa potongan momen untuk disimpan. Ganti gambar contoh ini dengan foto-foto Awa dan kenangan kalian, ya!</p>
+        <div class="photo-grid">
+          <article class="polaroid" style="--tilt:-2deg">
+            <div class="photo"><img src="foto/foto1.jpg" alt="Foto Awa pertama"></div>
+            <p class="caption">A little sunshine ☀️</p>
+          </article>
+          <article class="polaroid" style="--tilt:2deg">
+            <div class="photo"><img src="foto/foto2.jpg" alt="Foto Awa kedua"></div>
+            <p class="caption">Cutest birthday star! 🎀</p>
+          </article>
+          <article class="polaroid" style="--tilt:-1deg">
+            <div class="photo"><img src="foto/foto3.jpg" alt="Foto Awa ketiga"></div>
+            <p class="caption">A smile to remember 🌷</p>
+          </article>
+          <article class="polaroid" style="--tilt:1.5deg">
+            <div class="photo"><img src="foto/foto4.jpg" alt="Foto Awa keempat"></div>
+            <p class="caption">Forever a lovely moment 💗</p>
+          </article>
+          <article class="polaroid" style="--tilt:-1.5deg">
+            <div class="photo"><img src="foto/foto5.jpg" alt="Foto Awa kelima"></div>
+            <p class="caption">A day worth celebrating 🎂</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="note-area" id="letter">
+      <div class="wrap">
+        <div class="section-tag">a little note for you</div>
+        <h2 class="section-title">Dear, Awa 💌</h2>
+        <div class="letter">
+          <p>HAPPY BIRTHDAY, AWAAA!! 🎂💗</p>
+          <p>Selamat bertambah usia! Semoga di umur yang baru ini, banyak hal baik datang menghampirimu. Semoga semua impianmu perlahan bisa tercapai, selalu diberikan kesehatan, kebahagiaan, dan dikelilingi orang-orang yang tulus.</p>
+          <p>Terima kasih sudah menjadi bagian dari cerita dan kenangan yang menyenangkan. Tetap jadi Awa yang ceria, lucu, dan apa adanya, ya!</p>
+          <p>Semoga hari ini penuh tawa, kejutan manis, dan makanan enak. Jangan lupa bahagia dan jangan lupa traktiran ulang tahunnya. WKWKWK. 😭</p>
+          <p>Pokoknya, have the sweetest birthday ever. You deserve good things!</p>
+          <div class="sign">— dari temanmu 💗</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gift-section" id="gift">
+      <div class="wrap">
+        <div class="section-tag">one last thing...</div>
+        <h2 class="section-title">There's a little gift for you! 🎁</h2>
+        <p class="section-intro">Coba ketuk kotak hadiahnya. Jangan malu-malu, ini memang buat kamu. Hehe!</p>
+        <button class="gift-box" id="giftButton" aria-label="Buka hadiah">🎁</button>
+        <div class="surprise" id="surprise">
+          <div style="font-size:2.5rem">🌟💗🌟</div>
+          <h3 style="color:#e95d98;margin:8px 0">A wish just for you!</h3>
+          Semoga tahun ini membawa banyak cerita indah, kesempatan baru, dan alasan untuk tersenyum. Kalau suatu hari terasa berat, semoga kamu selalu ingat bahwa kamu berharga dan tidak harus menghadapi semuanya sendirian. Happy birthday, Awa! 🎀
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Made with ♡, a little effort, and lots of pink.<br>
+    <span style="font-size:.85rem">Happy Birthday, Awa · 28 December 2026</span>
+  </footer>
+
+  <!-- Musik instrumental kawaii original. Mulai setelah tombol disentuh. -->
+  <audio id="birthdayMusic" src="birthday.wav" loop preload="none"></audio>
+  <script>
+    const music = document.getElementById('birthdayMusic');
+    const musicToggle = document.getElementById('musicToggle');
+    musicToggle.addEventListener('click', async () => {
+      if (music.paused) {
+        try { await music.play(); musicToggle.textContent = '♫ Matikan musik'; }
+        catch { musicToggle.textContent = 'Musik belum tersedia'; }
+      } else {
+        music.pause(); musicToggle.textContent = '♫ Putar musik';
+      }
+    });
+
+    const giftButton = document.getElementById('giftButton');
+    const surprise = document.getElementById('surprise');
+    giftButton.addEventListener('click', () => {
+      surprise.classList.toggle('show');
+      giftButton.textContent = surprise.classList.contains('show') ? '💝' : '🎁';
+      if (surprise.classList.contains('show')) celebrate();
+    });
+
+    function celebrate() {
+      const icons = ['💗','✨','🎀','🌸','⭐'];
+      for (let i=0; i<24; i++) {
+        const el = document.createElement('span');
+        el.className = 'sparkle';
+        el.textContent = icons[Math.floor(Math.random()*icons.length)];
+        el.style.left = (Math.random()*100)+'vw';
+        el.style.top = (15+Math.random()*55)+'vh';
+        el.style.setProperty('--dx', (Math.random()*160-80)+'px');
+        el.style.fontSize = (16+Math.random()*18)+'px';
+        document.body.appendChild(el);
+        setTimeout(()=>el.remove(),1600);
+      }
+    }
+  </script>
+</body>
+</html>
